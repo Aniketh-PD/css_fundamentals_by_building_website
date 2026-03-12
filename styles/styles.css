@@ -1,22 +1,69 @@
+@font-face {
+  font-family: "Overlock";
+  src: local(Overlock), url(../fonts/Overlock-Regular.ttf);
+}
+
+@font-face {
+  font-family: "Overlock";
+  src: local(Overlock), url(../fonts/Overlock-Bold.ttf);
+  font-weight: bold;
+}
+
+:root {
+  --clr-accent: hsl(39 100% 41%);
+  --clr-neutral-100: hsl(0 0% 100%);
+  --clr-neutral-800: hsl(0 0% 20%);
+  --fs-400: 1.125rem;
+  --fs-500: 1.3125rem;
+  --fs-600: 1.5rem;
+  --fs-700: 2.25rem;
+  --fs-800: 3rem;
+  --ff-base: system-ui ,sans-serif;
+  --ff-accent: Overlock, serif;
+}
 /* global styles */
 body {
-  color: hsl(0 0% 20%);
+  color: var(--clr-neutral-800);
+  /* default font-size for all elements within html tag is 16px 
+    1.125 rem = 1.125 * 16 = 18px 
+  */
+  font-size: var(--fs-400);
+  /*relative to the fontsize as in 1.5 times the font-size*/
+  line-height: 1.6;
+  font-family: var(--ff-base);
 }
 
 h1,
 h2 {
-  color: hsl(39 100% 41%);
+  color: var(--clr-accent);
+  line-height: 1.1;
+  font-family: var(--ff-accent);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: var(--fs-800);
+}
+
+h2 {
+  font-size: var(--fs-700);
+}
+
+h3 {
+  font-size: var(--fs-600);
 }
 
 /* descendantant selector */
 h1 {
   span {
-    color: hsl(0 0% 20%);
+    color: var(--clr-neutral-800);
+    /*using em here as it is nested within h1 tag*/
+    font-size: 0.7em;
   }
 }
 
 a {
-  color: hsl(39 100% 41%);
+  color: var(--clr-accent);
 }
 
 a:focus-visible {
@@ -28,5 +75,5 @@ a:hover {
 }
 
 .lede {
-  font-size: 21px;
+  font-size: var(--fs-500);
 }
